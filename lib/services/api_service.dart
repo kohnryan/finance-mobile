@@ -1,26 +1,26 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  static const String baseUrl = 'http://localhost:8080/api';
+  static const String baseUrl = 'https://finance-api-1p0z.onrender.com/api';
 
   static String? token;
   static Map<String, dynamic>? usuario;
 
-  // CABEÇALHOS DE AUTENTICAÇÃO
+  // CABEÃ‡ALHOS DE AUTENTICAÃ‡ÃƒO
   static Map<String, String> get headers => {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json; charset=utf-8',
       };
 
-  // ENCERRAR SESSÃO
+  // ENCERRAR SESSÃƒO
   static void encerrarSessao() {
     token = null;
     usuario = null;
   }
 
   // ==============================
-  // CADASTRO DE USUÁRIO
+  // CADASTRO DE USUÃRIO
   // ==============================
 
   static Future<Map<String, dynamic>> criarUsuario({
@@ -47,7 +47,7 @@ class ApiService {
     }
 
     throw Exception(
-      resultado['erro'] ?? 'Não foi possível criar a conta.',
+      resultado['erro'] ?? 'NÃ£o foi possÃ­vel criar a conta.',
     );
   }
 
@@ -88,7 +88,7 @@ class ApiService {
   }
 
   // ==============================
-  // DADOS DO USUÁRIO AUTENTICADO
+  // DADOS DO USUÃRIO AUTENTICADO
   // ==============================
 
   static Future<Map<String, dynamic>> buscarUsuarioAutenticado() async {
@@ -111,15 +111,15 @@ class ApiService {
     }
 
     throw Exception(
-      'Erro ao buscar usuário: ${response.statusCode}',
+      'Erro ao buscar usuÃ¡rio: ${response.statusCode}',
     );
   }
 
   // ==============================
-  // LANÇAMENTOS
+  // LANÃ‡AMENTOS
   // ==============================
 
-  // LISTAR LANÇAMENTOS
+  // LISTAR LANÃ‡AMENTOS
   static Future<List<dynamic>> listarLancamentos() async {
     final response = await http.get(
       Uri.parse('$baseUrl/lancamentos'),
@@ -131,11 +131,11 @@ class ApiService {
     }
 
     throw Exception(
-      'Erro ao buscar lançamentos: ${response.statusCode}',
+      'Erro ao buscar lanÃ§amentos: ${response.statusCode}',
     );
   }
 
-  // CRIAR LANÇAMENTO
+  // CRIAR LANÃ‡AMENTO
   static Future<Map<String, dynamic>> criarLancamento({
     required String descricao,
     required double valor,
@@ -162,11 +162,11 @@ class ApiService {
     }
 
     throw Exception(
-      resultado['erro'] ?? 'Erro ao criar lançamento.',
+      resultado['erro'] ?? 'Erro ao criar lanÃ§amento.',
     );
   }
 
-  // EDITAR LANÇAMENTO
+  // EDITAR LANÃ‡AMENTO
   static Future<Map<String, dynamic>> atualizarLancamento({
     required String id,
     required String descricao,
@@ -194,11 +194,11 @@ class ApiService {
     }
 
     throw Exception(
-      resultado['erro'] ?? 'Erro ao atualizar lançamento.',
+      resultado['erro'] ?? 'Erro ao atualizar lanÃ§amento.',
     );
   }
 
-  // EXCLUIR LANÇAMENTO
+  // EXCLUIR LANÃ‡AMENTO
   static Future<void> excluirLancamento(String id) async {
     final response = await http.delete(
       Uri.parse('$baseUrl/lancamentos/$id'),
@@ -207,7 +207,7 @@ class ApiService {
 
     if (response.statusCode != 204) {
       throw Exception(
-        'Erro ao excluir lançamento: ${response.statusCode}',
+        'Erro ao excluir lanÃ§amento: ${response.statusCode}',
       );
     }
   }
@@ -232,7 +232,7 @@ class ApiService {
     );
   }
 
-  // LISTAR PLANEJAMENTOS POR MÊS
+  // LISTAR PLANEJAMENTOS POR MÃŠS
   static Future<List<dynamic>> listarPlanejamentosPorMes({
     required int mes,
     required int ano,
@@ -254,7 +254,7 @@ class ApiService {
     }
 
     throw Exception(
-      'Erro ao buscar planejamentos do mês: ${response.statusCode}',
+      'Erro ao buscar planejamentos do mÃªs: ${response.statusCode}',
     );
   }
 
